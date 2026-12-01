@@ -56,28 +56,34 @@ app.post("/api/sensor", async (req, res) => {
 
     // Send a text when a high severity incident happens in low light
     const now = Date.now();
+    let alert = "not needed";
 
     if (
         isIncident === 1 &&
         severityLevel === HIGH_SEVERITY &&
-        lux < DARK_LIMIT &&
-        !alertInProgress &&
-        now - lastAlertTime >= ALERT_COOLDOWN
+        lux < DARK_LIMIT
     ) {
-        alertInProgress = true;
+        if (alertInProgress || now - lastAlertTime < ALERT_COOLDOWN) {
+            alert = "cooldown";
+        } else {
+            alertInProgress = true;
 
-        try {
-            await sendTextMessage(process.env.MY_PHONE_NUMBER);
-            lastAlertTime = Date.now();
-        } catch (error) {
-            console.error("SMS error:", error.message);
-        } finally {
-            alertInProgress = false;
+            try {
+                await sendTextMessage(process.env.MY_PHONE_NUMBER);
+                lastAlertTime = Date.now();
+                alert = "sent";
+            } catch (error) {
+                console.error("SMS error:", error.message);
+                alert = "failed";
+            } finally {
+                alertInProgress = false;
+            }
         }
     }
 
     res.json({
-        message: "Sensor data received"
+        message: "Sensor data received",
+        alert: alert
     });
 });
 
@@ -139,6 +145,34 @@ app.get("/api/severity", async (req, res) => {
 
         res.status(500).json({
             error: "Unable to retrieve severity data"
+        });
+    }
+});
+
+// Send a crime alert text to the phone number in the request
+app.post("/api/alert", async (req, res) => {
+    const to = req.body.to;
+
+    if (typeof to !== "string" || !to.startsWith("+")) {
+        return res.status(400).json({
+            success: false,
+            message: "Invalid phone number"
+        });
+    }
+
+    try {
+        await sendTextMessage(to);
+
+        res.json({
+            success: true,
+            message: "Crime alert sent."
+        });
+    } catch (error) {
+        console.error("SMS error:", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Crime alert failed to send."
         });
     }
 });
