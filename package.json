@@ -1,0 +1,18 @@
+{
+  "name": "crime-light-iot",
+  "version": "1.0.0",
+  "description": "GIMM 340 final project: street lighting and crime IoT system",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "Dylan Gordon",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "mysql2": "^3.15.1",
+    "twilio": "^5.3.0"
+  }
+}

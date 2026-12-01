@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Street Lighting and Crime Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Street Lighting and Crime Dashboard</h1>
+    <p>Exploring how lighting levels relate to crime incidents</p>
+
+    <div class="dashboard">
+
+        <div class="chart-container">
+            <h2>Incidents per Session</h2>
+
+            <div class="chart-wrapper">
+                <canvas id="sessionChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>Incidents by Severity</h2>
+
+            <div class="chart-wrapper">
+                <canvas id="severityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container full-width">
+            <h2>Lighting Level Over Time</h2>
+
+            <label for="sessionId">Select Session:</label>
+
+            <select id="sessionId">
+                <option value="1">Lights On</option>
+                <option value="2">Lamp Only</option>
+                <option value="3">Dim</option>
+                <option value="4">Lights Off</option>
+            </select>
+
+            <button id="last10">Last 10 Readings</button>
+            <button id="last25">Last 25 Readings</button>
+            <button id="last100">Last 100 Readings</button>
+            <button id="showAll">Show All</button>
+
+            <div class="chart-wrapper">
+                <canvas id="luxChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
